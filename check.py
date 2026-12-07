@@ -58,14 +58,30 @@ def check(url, timeout=TIMEOUT):
 
 
 def load(path, config):
+    """The history, or a fresh one when the file is missing or of the wrong
+    shape, so a damaged file never stops the schedule."""
+    fresh = {"schema": SCHEMA, "interval_seconds": config["interval_seconds"], "targets": {}}
     try:
         with open(path, encoding="utf-8") as f:
             h = json.load(f)
-        if h.get("schema") != SCHEMA or h.get("interval_seconds") != config["interval_seconds"]:
-            raise ValueError
-    except (OSError, ValueError):
-        h = {"schema": SCHEMA, "interval_seconds": config["interval_seconds"], "targets": {}}
+    except (OSError, ValueError, RecursionError):
+        return fresh
+    if (not isinstance(h, dict) or h.get("schema") != SCHEMA
+            or h.get("interval_seconds") != config["interval_seconds"]
+            or not isinstance(h.get("targets"), dict)):
+        return fresh
+    h["targets"] = {k: v for k, v in h["targets"].items()
+                    if isinstance(v, dict) and isinstance(v.get("checks"), list)}
     return h
+
+
+def well_formed(c, cutoff):
+    """A check kept: [time, status, latency], the time a UTC string in the
+    window, the status and latency each a whole number or null."""
+    def num(v):
+        return v is None or (isinstance(v, int) and not isinstance(v, bool))
+    return (isinstance(c, list) and len(c) == 3 and isinstance(c[0], str) and len(c[0]) == 20
+            and c[0].endswith("Z") and c[0] >= cutoff and num(c[1]) and num(c[2]))
 
 
 def update(history, config, now, results):
@@ -79,9 +95,7 @@ def update(history, config, now, results):
         checks.append([iso(now), status, latency])
         # The times are fixed-width UTC strings, so they compare as text.
         cutoff = iso(now - WINDOW)
-        targets[t["name"]] = {"url": t["url"], "checks": [c for c in checks
-                                                          if isinstance(c, list) and len(c) == 3
-                                                          and isinstance(c[0], str) and c[0] >= cutoff]}
+        targets[t["name"]] = {"url": t["url"], "checks": [c for c in checks if well_formed(c, cutoff)]}
     return {"schema": SCHEMA, "interval_seconds": config["interval_seconds"], "targets": targets}
 
 

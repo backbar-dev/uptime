@@ -11,7 +11,8 @@ outside the server, every 15 minutes, and keeps the results here.
 
 A scheduled GitHub Actions workflow (`.github/workflows/check.yml`) runs
 `check.py`, which sends one `GET` to each page without following redirects.
-It records the time, the HTTP status and the time to the response's headers,
+It records the time, the HTTP status and the time from opening the connection
+to the response's headers,
 and commits the results to `history.json`. A check is answered when the
 status is 200. A page that cannot be reached is recorded with no status and
 no latency. Nothing about visitors is read or kept. Checks older than 30 days
