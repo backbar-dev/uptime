@@ -16,7 +16,7 @@ dropped.
 history.json (backbar.uptime-history/2):
 
     {"schema": "backbar.uptime-history/2",
-     "vantage": "GitHub Actions hosted runner, one provider",
+     "vantage": "GitHub's hosted runners",
      "interval_seconds": 900,
      "gaps": [{"at": "2026-12-08T10:07:00Z", "reason": "..."}],
      "targets": {"club-site": {"url": "https://...",
@@ -45,7 +45,7 @@ import time
 import urllib.parse
 
 SCHEMA = "backbar.uptime-history/2"
-VANTAGE = "GitHub Actions hosted runner, one provider"
+VANTAGE = "GitHub's hosted runners"
 WINDOW = dt.timedelta(days=30)
 FUTURE_SLACK = dt.timedelta(minutes=5)
 TIMEOUT = 20

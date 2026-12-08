@@ -16,8 +16,7 @@ Every check runs on one GitHub Actions hosted runner, so monitoring comes from
 a single provider. It does not show what visitors in other places or on other
 networks experience, and an outage at GitHub can leave a gap in the record or
 make a page look unreachable when it is not. No second provider is used. The
-history file states this in its `vantage` field: "GitHub Actions hosted runner,
-one provider".
+history file states this in its `vantage` field: "GitHub's hosted runners".
 
 A scheduled GitHub Actions workflow (`.github/workflows/check.yml`) first runs
 the tests in `test_check.py`, and stops if any fail. It then runs `check.py`,
@@ -59,7 +58,7 @@ described below.
 
 ```json
 {"schema": "backbar.uptime-history/2",
- "vantage": "GitHub Actions hosted runner, one provider",
+ "vantage": "GitHub's hosted runners",
  "interval_seconds": 900,
  "gaps": [{"at": "2026-12-08T10:07:00Z", "reason": "history.json was missing"}],
  "targets": {"club-site": {"url": "https://southbay.backbar.run/",

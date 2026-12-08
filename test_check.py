@@ -174,7 +174,7 @@ class Ranges(unittest.TestCase):
             self.assertEqual(check.valid_config(json.load(f)), [])
 
     def test_vantage_is_stated(self):
-        self.assertEqual(check.VANTAGE, "GitHub Actions hosted runner, one provider")
+        self.assertEqual(check.VANTAGE, "GitHub's hosted runners")
         h = history()
         del h["vantage"]
         self.assertTrue(check.validate(h, CONFIG, NOW))
@@ -186,7 +186,7 @@ class Updating(unittest.TestCase):
     def test_new_history(self):
         h, notes = check.update(check.fresh(CONFIG), CONFIG, NOW, {"a": OK, "b": (None, None, None, None)})
         self.assertEqual(h["schema"], SCHEMA)
-        self.assertEqual(h["vantage"], "GitHub Actions hosted runner, one provider")
+        self.assertEqual(h["vantage"], "GitHub's hosted runners")
         self.assertEqual(h["targets"]["a"]["checks"], [["2026-12-08T10:07:00Z", 200, 120, True, None]])
         self.assertEqual(h["targets"]["a"]["marker"], "Alpha")
         self.assertEqual(h["targets"]["b"]["checks"], [["2026-12-08T10:07:00Z", None, None, None, None]])
