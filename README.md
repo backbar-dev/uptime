@@ -100,10 +100,10 @@ looks like a healthy one.
   checked, never as answered, so a skipped run lowers the record's coverage
   and never raises its availability.
 - **Inactive repositories.** GitHub disables a scheduled workflow in a
-  public repository after 60 days without a commit to the default branch. The
-  workflow commits only to the `data` branch, so it no longer keeps itself
-  running. Any commit to `main` within 60 days resets the timer, and the
-  workflow can be enabled again from the repository's Actions tab if it is
-  ever disabled.
+  public repository after 60 days without repository activity. The workflow's
+  own results now go to the `data` branch, and we have not confirmed that
+  GitHub counts those commits as activity. A commit to `main` within 60 days
+  is certain to count, and the workflow can be enabled again from the
+  repository's Actions tab if it is ever disabled.
 - **Commits.** The workflow commits as `Backbar <noreply@backbar.run>`, with
   only `contents: write` permission, and its actions are pinned by commit.
