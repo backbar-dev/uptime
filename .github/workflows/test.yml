@@ -3,7 +3,6 @@ on:
   pull_request:
   push:
     branches: [main]
-    paths-ignore: [history.json]
 permissions:
   contents: read
 jobs:
