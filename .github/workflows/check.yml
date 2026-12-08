@@ -1,6 +1,8 @@
-# Checks the public pages every 15 minutes and commits the results to
-# history.json. Its own commits keep the schedule from being disabled after
-# 60 days without activity.
+# Checks the public pages every 15 minutes. The results are written to
+# history.json on the `data` branch, which holds one commit that is replaced
+# on every run, so main keeps only code. A scheduled workflow is disabled
+# after 60 days without a commit to the default branch of a public repository;
+# if that happens, enable it again from the Actions tab.
 name: check
 on:
   schedule:
@@ -17,16 +19,35 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Run the tests
+        run: python3 -m unittest -v test_check
+      - name: Bring in the previous results
+        id: previous
+        run: |
+          if git fetch -q --depth 1 origin data; then
+            git checkout -q FETCH_HEAD -- history.json $(git ls-tree --name-only FETCH_HEAD | grep '^history\.damaged-' || true)
+            echo "first_run=" >> "$GITHUB_OUTPUT"
+          else
+            echo "first_run=--new" >> "$GITHUB_OUTPUT"
+          fi
       - name: Check the pages
-        run: python3 check.py
-      - name: Commit the results
+        id: check
+        run: |
+          status=0
+          python3 check.py ${{ steps.previous.outputs.first_run }} || status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+      - name: Replace the data branch
         run: |
           git config user.name "Backbar"
           git config user.email "noreply@backbar.run"
-          git add history.json
+          git checkout -q --orphan data-new
+          git rm -rqf --cached .
+          git add -f history.json
+          for f in history.damaged-*.json; do [ -e "$f" ] && git add -f "$f"; done; true
           git commit -q -m "Check at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          for attempt in 1 2 3; do
-            git push -q && exit 0
-            git pull -q --rebase
-          done
+          git push -q --force origin data-new:refs/heads/data
+      - name: Fail the run if the history was damaged or missing
+        if: steps.check.outputs.status != '0'
+        run: |
+          echo "check.py exited with ${{ steps.check.outputs.status }}; see its output above." >&2
           exit 1

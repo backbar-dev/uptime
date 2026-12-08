@@ -1,1 +1,4 @@
 __pycache__/
+history.json
+history.json.tmp
+history.damaged-*.json

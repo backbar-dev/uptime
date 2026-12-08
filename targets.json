@@ -1,8 +1,8 @@
 {
  "interval_seconds": 900,
  "targets": [
-  {"name": "club-site", "url": "https://southbay.backbar.run/"},
-  {"name": "observatory", "url": "https://monitor.backbar.run/monitor/"},
-  {"name": "backbar", "url": "https://backbar.run/"}
+  {"name": "club-site", "url": "https://southbay.backbar.run/", "marker": "South Bay Sailing Club"},
+  {"name": "observatory", "url": "https://monitor.backbar.run/monitor/", "marker": "Overview – Monitor"},
+  {"name": "backbar", "url": "https://backbar.run/", "marker": "<title>Backbar</title>"}
  ]
 }
