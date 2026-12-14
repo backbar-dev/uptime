@@ -7,7 +7,7 @@ branch.
 | Name | Page | Text that must appear |
 |---|---|---|
 | `club-site` | https://southbay.backbar.run/ | `South Bay Sailing Club` |
-| `observatory` | https://monitor.backbar.run/monitor/ | `Overview – Monitor` |
+| `observatory` | https://monitor.backbar.run/ | `Server overview` |
 | `backbar` | https://backbar.run/ | `<title>Backbar</title>` |
 
 ## What is checked, and from where
