@@ -3,6 +3,10 @@
 # on every run, so main keeps only code. A scheduled workflow is disabled
 # after 60 days without a commit to the default branch of a public repository;
 # if that happens, enable it again from the Actions tab.
+#
+# GitHub runs the schedule only a few times a day, so the demonstration's
+# server also starts this workflow through workflow_dispatch at each quarter
+# hour. The schedule stays as the fallback; see the README.
 name: check
 on:
   schedule:

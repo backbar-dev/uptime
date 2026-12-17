@@ -98,6 +98,18 @@ looks like a healthy one.
   skips one when its runners are busy. A slot with no check counts as not
   checked, never as answered, so a skipped run lowers the record's coverage
   and never raises its availability.
+- **Runs started from the server.** In practice GitHub ran the schedule only
+  one to three times a day. The demonstration's server therefore starts the
+  workflow through `workflow_dispatch` at each quarter hour, using a token
+  that can do nothing but start workflows in this repository. The schedule
+  stays as a fallback. A started run checks the pages in exactly the same
+  way, still from GitHub's hosted runners, so the server never measures
+  itself. When the server is down, only the scheduled runs remain, and the
+  thinner record is counted as missed checks.
+- **Runs close together.** A started run and a scheduled run can land a few
+  minutes apart. The workflow's concurrency group runs them one after the
+  other, and the server's reader counts checks less than half an interval
+  apart as one check, a failure winning, so a page is never counted twice.
 - **Inactive repositories.** GitHub disables a scheduled workflow in a
   public repository after 60 days without repository activity. The workflow's
   own results now go to the `data` branch, and we have not confirmed that
