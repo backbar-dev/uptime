@@ -10,6 +10,8 @@ branch.
 | `observatory` | https://monitor.backbar.run/ | `Server overview` |
 | `backbar` | https://backbar.run/ | `<title>Backbar</title>` |
 
+Read the [Backbar engineering handbook](https://github.com/backbar-dev/engineering) for the shared workflow. With [Induction](https://github.com/backbar-dev/cli) installed, run `backbar guide engineering`.
+
 ## What is checked, and from where
 
 Every check runs on one GitHub Actions hosted runner, so monitoring comes from
